@@ -40,14 +40,13 @@ def main():
         print(f"Channel {ch:>3}: mean = {m:8.2f}  std = {s:7.2f}  (n={len(counts[ch])})")
 
     fig, ax = plt.subplots(figsize=(8, 5))
-    x = np.arange(len(channels))
-    ax.bar(x, means, yerr=stds, capsize=4, color="steelblue", edgecolor="black")
-    ax.set_xticks(x)
-    ax.set_xticklabels(channels)
+    ax.errorbar(channels, means, yerr=stds, fmt="o", color="steelblue",
+                ecolor="gray", capsize=4, markersize=6)
+    ax.set_xticks(channels)
     ax.set_xlabel("Channel")
     ax.set_ylabel("Average scaler count")
     ax.set_title("Average scaler count per channel (error bars = 1 std dev)")
-    ax.grid(axis="y", alpha=0.3)
+    ax.grid(True, which="both", linestyle="--", alpha=0.5)
     plt.tight_layout()
     fig.savefig(args.output, dpi=150)
     print(f"Saved plot to {args.output}")
