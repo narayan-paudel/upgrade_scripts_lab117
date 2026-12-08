@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Read a JSON file of scaler samples and plot the average count per channel.
 
-Usage: python plot_scaler_avg.py data.json
+Usage: python plot_scaler_avg.py input.json -o plot.png
 """
+import argparse
 import json
-import sys
 from collections import defaultdict
 
 import matplotlib.pyplot as plt
@@ -24,8 +24,13 @@ def load_counts(path):
 
 
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else "data.json"
-    counts = load_counts(path)
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("input", help="path to input JSON file")
+    parser.add_argument("-o", "--output", default="scaler_avg.png",
+                        help="output plot file name (default: scaler_avg.png)")
+    args = parser.parse_args()
+
+    counts = load_counts(args.input)
 
     channels = sorted(counts)  # numeric order: 0, 1, 10, 11, 12 ...
     means = [np.mean(counts[ch]) for ch in channels]
@@ -44,7 +49,8 @@ def main():
     ax.set_title("Average scaler count per channel (error bars = 1 std dev)")
     ax.grid(axis="y", alpha=0.3)
     plt.tight_layout()
-    plt.show()
+    fig.savefig(args.output, dpi=150)
+    print(f"Saved plot to {args.output}")
 
 
 if __name__ == "__main__":
