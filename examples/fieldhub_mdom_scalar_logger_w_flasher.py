@@ -469,7 +469,7 @@ def init_flasher(session,power_mask,LED_mask,bias_dac,n_pulse,cal_pulse_per):
     # _log(f"after trigger {session.getLightSensor()}")    
     # return session
 
-def get_calibration_times(session):
+def get_calibration_times(session, CHAIN, LED, BRIGHTNESS, NPULSE, CAL_FREQ, duration):
     ###########################################
     ###########################################
     LIDInterlock = session.readLIDInterlock()
@@ -644,7 +644,7 @@ def main(argv: list[str]) -> int:
                 time.sleep(sleep_time)
 
             timestamp = _utc_timestamp()
-            get_calibration_times(session)
+            get_calibration_times(session,CHAIN=chain,LED=LED,BRIGHTNESS=bias_dac,NPULSE=n_pulse,CAL_FREQ=cal_trig_frequency,duration=args.FLASHER_DURATION)
             counts = session.mDOMGetAllScalerCounts()
             sample = {
                 "utc_timestamp": timestamp,
