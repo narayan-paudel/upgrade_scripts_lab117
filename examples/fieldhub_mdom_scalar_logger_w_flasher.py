@@ -441,7 +441,7 @@ def _format_stdout_counts(counts: dict[int, int], channels: list[int]) -> str:
     return " ".join(f"ch{channel:02d}={counts[channel]}" for channel in channels)
 
 def init_flasher(session,power_mask,LED_mask,bias_dac,n_pulse,cal_pulse_per):
-    logger.info("setting and running flahser run")
+    _log("setting and running flahser run")
     session.readLIDInterlock()
     session.enableCalibrationPower()
     session.setCalibrationSlavePowerMask(power_mask) #0x7 for both hemisphere daisy chain
@@ -449,37 +449,37 @@ def init_flasher(session,power_mask,LED_mask,bias_dac,n_pulse,cal_pulse_per):
     session.mDOMSetFlasherEnableMask(2,LED_mask) #0x1F for all LEDs
     session.mDOMSetFlasherChargeBiasDAC(1, bias_dac) #SPE level default 26000, brightest 60000
     session.mDOMSetFlasherChargeBiasDAC(2, bias_dac)
-    logger.info(f"flasher charge bias {session.mDOMPrintFlasherChargeBias()}")
-    logger.info(f"charge bias ADC flasher 1 {session.mDOMReadFlasherChargeBiasADC(1)}")
-    logger.info(f"charge bias ADC flasher 2 {session.mDOMReadFlasherChargeBiasADC(2)}")
+    _log(f"flasher charge bias {session.mDOMPrintFlasherChargeBias()}")
+    _log(f"charge bias ADC flasher 1 {session.mDOMReadFlasherChargeBiasADC(1)}")
+    _log(f"charge bias ADC flasher 2 {session.mDOMReadFlasherChargeBiasADC(2)}")
     session.icmStopCalTrig()
     # for i in range(100):
-    logger.info(f"before trigger {session.getLightSensor()}")
-    # logger.info(f"current time {session.icmReadCurrentTime()}")
-    # logger.info(f"cal time count before trigger {session.icmCalTrigFIFOWordCount()}")
+    _log(f"before trigger {session.getLightSensor()}")
+    # _log(f"current time {session.icmReadCurrentTime()}")
+    # _log(f"cal time count before trigger {session.icmCalTrigFIFOWordCount()}")
 
     trig_start_time = session.icmStartCalTrig(n_pulse, cal_pulse_per)
-    logger.info(f"first pulse time {trig_start_time}")
+    _log(f"first pulse time {trig_start_time}")
 
-    # logger.info(f"cal time count after trigger {session.icmCalTrigFIFOWordCount()}")
+    # _log(f"cal time count after trigger {session.icmCalTrigFIFOWordCount()}")
     # for i in range(100):
-    # logger.info(f"after trigger {session.getLightSensor()}")    
+    # _log(f"after trigger {session.getLightSensor()}")    
     # return session
 
 def get_calibration_times(session):
     ###########################################
     ###########################################
     LIDInterlock = session.readLIDInterlock()
-    logger.info(f"settings power mask {fl_chain_map[CHAIN]:#x}, LED mask {led_map[LED]:#x}, bias_dac {BRIGHTNESS}, voltage {session.mDOMPrintFlasherChargeBias()}")
+    _log(f"settings power mask {fl_chain_map[CHAIN]:#x}, LED mask {led_map[LED]:#x}, bias_dac {BRIGHTNESS}, voltage {session.mDOMPrintFlasherChargeBias()}")
 
-    logger.info(LIDInterlock)
+    _log(LIDInterlock)
     if LIDInterlock == False:
-        logger.info(f"LIDInterlock has to be set true to run flashers. (eg. python3 /home/pdaq/fh_server/scripts/lid_enable.py -p 6144 -w 7) ")
+        _log(f"LIDInterlock has to be set true to run flashers. (eg. python3 /home/pdaq/fh_server/scripts/lid_enable.py -p 6144 -w 7) ")
     else:
-        logger.info("ready to run flashers")
+        _log("ready to run flashers")
         cal_pulse_per = get_cal_pulse_per(CAL_FREQ)
         init_flasher(session,power_mask=fl_chain_map[CHAIN],LED_mask=led_map[LED],bias_dac=BRIGHTNESS,n_pulse=NPULSE,cal_pulse_per=cal_pulse_per)
-        logger.info(f"running flashers and waiting")
+        _log(f"running flashers and waiting")
         time.sleep(duration)
 
     #reading calibration trigger timestamps
@@ -487,11 +487,11 @@ def get_calibration_times(session):
         cal_trig_times = session.icmReadCalTrigFIFO()
         cal_time_diffs = np.diff([i-min(cal_trig_times) for i in cal_trig_times])
         cal_time_diffs = [i/(60e6*8) for i in cal_time_diffs] #in s
-        logger.info(cal_time_diffs[0:5]) #in s)
-        logger.info(f"cal times {len(cal_trig_times)} {cal_trig_times[0:5]}")
-        logger.info(f"shifted cal times {len(cal_trig_times)} {[i>>3 for i in cal_trig_times][0:5]}")
+        _log(cal_time_diffs[0:5]) #in s)
+        _log(f"cal times {len(cal_trig_times)} {cal_trig_times[0:5]}")
+        _log(f"shifted cal times {len(cal_trig_times)} {[i>>3 for i in cal_trig_times][0:5]}")
     except OSError:
-        logger.info(f"likely no caltrigger")
+        _log(f"likely no caltrigger")
     session.icmStopCalTrig()
     return cal_trig_times
 
