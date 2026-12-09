@@ -215,6 +215,11 @@ class _IcebootSessionAdapter:
         return [float(x) for x in data[:3]]
 
 
+
+    def readLIDInterlock(self) -> bool:
+        return int(self.cmd("readLIDInterlock .s drop", strip_stack=True)) == 1
+
+
 def _start_session(host: str, port: int, debug: bool):
     deadline = time.monotonic() + SESSION_RETRY_TIMEOUT_SECONDS
     last_error: Exception | None = None
