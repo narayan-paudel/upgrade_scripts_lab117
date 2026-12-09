@@ -222,6 +222,9 @@ class _IcebootSessionAdapter:
     def readLIDInterlock(self) -> bool:
         return int(self.cmd("readLIDInterlock .s drop", strip_stack=True)) == 1
 
+    def mDOMPrintFlasherChargeBias(self) -> str:
+        return self.cmd("mDOMPrintFlasherChargeBias")
+
 
 def _start_session(host: str, port: int, debug: bool):
     deadline = time.monotonic() + SESSION_RETRY_TIMEOUT_SECONDS
