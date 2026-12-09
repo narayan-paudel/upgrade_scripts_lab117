@@ -38,6 +38,9 @@ SENSOR_READ_TIMEOUT = 3.0
 DEFAULT_BRIGHTNESS = 30000 #range 0-65535, for brighter than SPE (27000) 30000
 DEFAULT_CAL_FREQ = 10 #Hz to be safe, previously working with 3000 Hz between modules
 
+fl_chain_map = {"1":0x02,"2":0x04,"both":0x07}
+led_map = {"1": 0x01,"2": 0x02,"3": 0x04,"4": 0x08,"5": 0x10,"all": 0x1F}
+
 
 def _utc_now() -> datetime:
     return datetime.now(timezone.utc)
