@@ -621,7 +621,7 @@ rapcal_list = []
 
 last_rapcal = time.time()
 last_snap = time.time()
-gps = snap(CTRL_PORT, HOST)
+# gps = snap(CTRL_PORT, HOST)
 # logger.debug("Requesting rapcal")
 # device_rapcal = parseRapCalsSingle(session,HOST,CTRL_PORT,DEVICE)
 # print(device_rapcal)
