@@ -35,6 +35,9 @@ FLASH_HV_PATTERN = re.compile(r"Channel:\s*(\d+)\s+HV:\s*([-+]?\d+(?:\.\d+)?)")
 # Iceboot will retry failed I2C sensor reads for up to 2.0 sec.
 SENSOR_READ_TIMEOUT = 3.0
 
+DEFAULT_BRIGHTNESS = 30000 #range 0-65535, for brighter than SPE (27000) 30000
+DEFAULT_CAL_FREQ = 10 #Hz to be safe, previously working with 3000 Hz between modules
+
 
 def _utc_now() -> datetime:
     return datetime.now(timezone.utc)
