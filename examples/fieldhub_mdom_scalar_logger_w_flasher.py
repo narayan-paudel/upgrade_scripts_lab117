@@ -225,6 +225,9 @@ class _IcebootSessionAdapter:
     def mDOMPrintFlasherChargeBias(self) -> str:
         return self.cmd("mDOMPrintFlasherChargeBias")
 
+    def icmReadCalTimeFIFO(self) -> list:
+        return [int(x, 16) for x in self.cmd("icmReadCalTimeFIFO").split()]
+
 
 def _start_session(host: str, port: int, debug: bool):
     deadline = time.monotonic() + SESSION_RETRY_TIMEOUT_SECONDS
