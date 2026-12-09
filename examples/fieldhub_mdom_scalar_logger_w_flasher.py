@@ -14,6 +14,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 
 DEFAULT_HOST = "localhost"
 DEFAULT_WP_CTRL_PORT = 6000
