@@ -231,6 +231,9 @@ class _IcebootSessionAdapter:
     def icmReadCalTrigFIFO(self) -> list:
         return [int(x, 16) for x in self.cmd("icmReadCalTrigFIFO").split()]
 
+    def icmStopCalTrig(self) -> None:
+        self.cmd("icmStopCalTrig")
+
 
 def _start_session(host: str, port: int, debug: bool):
     deadline = time.monotonic() + SESSION_RETRY_TIMEOUT_SECONDS
